@@ -1,0 +1,67 @@
+section.card {
+    max-width: 450px;
+    margin: 0px auto;
+    text-align: center;
+    padding: 0px;
+}
+
+section .card-content {
+    padding: 0px 10px 24px 10px;
+}
+
+img.cover-photo {
+    height: 150px;
+    width: 100%;
+    filter: opacity(0.8);
+    background-color: var(--page-background);
+}
+
+img.profile-picture {
+    height: 130px;
+    width: 130px;
+    border-radius: 50%;
+    text-align: center;
+    margin: 0px auto;
+    margin-top: -95px;
+    border: 2px solid var(--border-color);
+    filter: opacity(1);
+}
+
+div {
+    font-size: 16px;
+    line-height: 30px;
+}
+
+div.real-names {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+div.links {
+    margin: 10px 0px;
+}
+
+div.links a {
+    font-size: 24px;
+    margin: 10px 10px;
+}
+
+a.btn {
+    display: block;
+    margin: 8px 0px;
+}
+
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        padding: 0px;
+        margin: 0px;
+        display: block;
+        width: 100%;
+    }
+    
+    .card {
+        border: 0px;
+        border-radius: 0px;
+    }
+}

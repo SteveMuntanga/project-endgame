@@ -1,0 +1,92 @@
+i {
+    margin-right: 4px;
+}
+
+.link-to-shop {
+    padding: 6px 0px 6px 6px;
+    color: rgb(199, 199, 199);
+    background-color: var(--card-background);
+    margin: 0px;
+    font-size: 15px;
+}
+
+.cover-photo {
+    object-fit: cover;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    height: 180px;
+    background-color: var(--page-background);
+    filter: opacity(0.7);
+}
+
+.profile-top {
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+.main-profile-picture {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    object-fit: cover;
+    margin: 0px;
+    padding: 0px;
+    margin-left: 20px;
+    margin-top: -90px;
+    filter: opacity(1);
+}
+
+.profile-details {
+    padding: 0px 14px;
+}
+
+h2 {
+    font-size: 21px;
+}
+
+h2 i {
+    font-weight: unset;
+    margin: 0px 0px 0px 6px;
+    vertical-align: 2px;
+    font-size: 24;
+}
+
+.shorts {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.shorts i {
+    margin-right: 8px;
+}
+
+.deals {
+    margin: 0px 18px;
+}
+
+.bio {
+    font-size: 15px;
+    line-height: 20px;
+}
+
+@media (max-width: 767px) {
+
+    .profile-top {
+        margin-bottom: 4px;
+    }
+
+    .main-profile-picture {
+        margin-left: 16px;
+        margin-top: -75px;
+        width: 120px;
+        height: 120px;
+    }
+
+    .cover-photo {
+        height: 140px;
+    }
+
+}

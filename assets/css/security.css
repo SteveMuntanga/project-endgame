@@ -1,0 +1,115 @@
+main {
+    width: 100%;
+}
+
+.security-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px; 
+    margin: 30px auto; 
+    box-sizing: border-box;
+}
+
+.security-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    margin: 0;
+    width: 100%; 
+}
+
+.security-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--page-background);
+    border: 1px solid var(--border-color);
+    padding: 16px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--white);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.security-nav-item:hover {
+    background-color: #2a2b2c;
+    border-color: var(--blue-hover);
+}
+
+.item-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.item-icon {
+    font-size: var(--font-large);
+    color: var(--blue);
+    width: 40px;
+    height: 40px;
+    background-color: rgba(27, 116, 228, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.item-text h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.item-text p {
+    font-size: var(--font-small);
+    color: var(--text-color-grey);
+    opacity: 0.8;
+}
+
+.item-arrow {
+    font-size: var(--font-large);
+    color: var(--text-color-grey);
+    flex-shrink: 0;
+}
+
+.security-nav-item.danger-item {
+    border-color: rgba(255, 0, 0, 0.3);
+}
+
+.security-nav-item.danger-item:hover {
+    border-color: var(--warning-red);
+    background-color: rgba(255, 0, 0, 0.05);
+}
+
+.security-nav-item.danger-item .item-icon {
+    color: var(--warning-red);
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 767px) {
+    body {
+        padding: 0;
+        align-items: flex-start;
+        background-color: var(--card-background);
+    }
+
+    .item-text h2 {
+        font-size: 18px;
+    }
+
+    .security-container {
+        width: 100%;
+        min-height: auto;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px;
+        margin: 0 auto;
+    }
+}

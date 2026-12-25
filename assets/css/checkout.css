@@ -1,0 +1,51 @@
+.page-content form p {
+    font-size: 16px;
+}
+
+.page-content form label {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.page-content .address-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.page-content .address-option input[type="radio"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.page-content form button[type="submit"] {
+    background-color: rgb(0 143 0);
+}
+
+.page-content form button[type="submit"]:hover {
+    background-color: rgb(0 155 0);
+}
+
+.delivery-address {
+    padding-left: 20px;
+    padding-top: 0px;
+    margin-top: 0px;
+}
+
+.order-alert {
+    color: #f5c33b;
+}
+
+.order-alert i {
+    color: inherit;
+}
+
+.view-product-name {
+    text-transform: capitalize;
+}
+
+form img {
+    width: 100%;
+    border-radius: 4px;
+}

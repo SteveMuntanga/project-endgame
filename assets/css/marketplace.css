@@ -1,0 +1,324 @@
+/* Container for horizontal scrolling */
+.marketplace-top-menu,
+.marketplace-bottom-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 12px 16px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar */
+.marketplace-top-menu::-webkit-scrollbar,
+.marketplace-bottom-menu::-webkit-scrollbar {
+    display: none;
+}
+
+.marketplace-top-menu,
+.marketplace-bottom-menu {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Individual Category Button Base */
+.marketplace-top-menu .category,
+.marketplace-bottom-menu .category {
+    flex-shrink: 0;
+    border-radius: 50px;
+    background-color: var(--card-background);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.marketplace-top-menu .category a,
+.marketplace-bottom-menu .category a {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.marketplace-top-menu .category,
+.marketplace-bottom-menu .category {
+    border: 1px solid var(--blue);
+}
+
+.marketplace-top-menu .category:hover,
+.marketplace-top-menu .category.active,
+.marketplace-bottom-menu .category:hover,
+.marketplace-bottom-menu .category.active {
+    background-color: var(--blue-hover);
+}
+
+.listings {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.listing a:hover {
+    color: inherit;
+}
+
+.listing {
+    width: 100%;
+    background-color: var(--card-background);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 4px;
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    padding: 18px 16px 0px 16px;
+}
+
+.profile-picture img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    display: block;
+    border: 2px solid var(--border-color);
+}
+
+.username-and-time-posted .username {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.username i {
+    color: var(--blue);
+}
+
+.username-and-time-posted .username a:hover {
+    color: inherit;
+}
+
+.username-and-time-posted .time-posted {
+    font-size: 13px;
+    color: #b0b3b8;
+    margin-top: 5px;
+}
+
+.listing-info {
+    padding: 0 16px 12px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--white);
+    cursor: pointer;
+    user-select: none;
+    word-break: break-word;
+}
+
+.listing-info.truncated {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: calc(1.25em * 5);
+}
+
+.listing .listing-info .product-name {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.listing .listing-info .price {
+    font-weight: bold;
+}
+
+.link-to-product {
+    display: block;
+    width: 100%;
+    background-color: inherit;
+    text-decoration: none;
+}
+
+.link-to-product img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.listing-bottom-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+}
+
+.listing .ri-heart-3-fill, .listing .delete i {
+    color: var(--warning-red);
+}
+
+
+.delete i {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.like, .add-to-cart-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.like i, .add-to-cart-button i {
+    font-size: 22px;
+    transition: color 0.2s ease, transform 0.1s ease;
+    font-weight: lighter;
+}
+
+.like:active i {
+    transform: scale(0.9);
+}
+
+.add-to-cart-button {
+    background-color: var(--blue);
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+.add-to-cart-button:hover {
+    background-color: var(--blue-hover);
+}
+
+.marketplace-next-button-container {
+    text-align: center;
+    margin: 24px 0px;
+}
+
+.marketplace-next-button-container a {
+    background-color: var(--blue);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.search-page-heading {
+    text-align: center;
+    font-size: 24px;
+}
+
+.search-message {
+    text-align: center;
+    padding: 4px;
+}
+
+.marketplace-next-button-container a:hover {
+    background-color: var(--blue-hover);
+}
+
+@media (max-width: 767px) {
+
+    .marketplace-top-menu .category,
+    .marketplace-bottom-menu .category {
+        margin-left: 2px;
+        margin-right: 2px;
+    }
+
+    .marketplace-top-menu .category a,
+    .marketplace-bottom-menu .category a {
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .marketplace-top-menu,
+    .marketplace-bottom-menu {
+        gap: 4px;
+        padding: 10px 14px;
+    }
+
+    .listing-info .product-name {
+        padding-top: 18px;
+        margin: 0px;
+        line-height: 14px;
+    }
+
+    .listing-info.truncated {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        max-height: calc(1.22em * 5);
+    }
+
+    .listing-bottom-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+    .like, .add-to-cart-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .listing .listing-bottom-actions .like i {
+        padding-right: 6px;
+        font-size: 24px;
+    }
+
+    .listing .listing-bottom-actions .add-to-cart-button i {
+        padding-right: 2px;
+        font-weight: 100;
+    }
+
+    .search-page-heading {
+        font-size: 20px;
+    }
+    
+}
+
+@media (min-width: 768px) {
+
+    .marketplace-top-menu, .marketplace-bottom-menu {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 6px;
+        background-color: var(--card-background);
+    }
+
+    .like, .add-to-cart-button {
+        font-weight: 600;
+    }
+
+    .marketplace-bottom-menu {
+        margin-bottom: 0px;
+    }
+
+    .listings {
+        max-width: 500px;
+    }
+
+    .listing {
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 8px;
+        overflow: hidden;
+    }
+}

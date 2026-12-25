@@ -1,0 +1,14 @@
+.link-to-product {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.listing-info {
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.listing-bottom-actions {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}

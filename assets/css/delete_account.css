@@ -1,0 +1,43 @@
+.page-content .form-container {
+    background-color: rgba(255, 0, 0, 0.05);
+}
+
+.page-content form input[type="email"],
+main form input[type="password"] {
+    background-color: rgba(46 16 16 / 0.5);
+    border: 1px solid rgba(255 0 0 / 0.19);
+}
+
+.page-content form input[type="email"]:focus,
+.page-content form input[type="password"]:focus {
+    border: 1px solid rgba(255 0 0 / 0.34);
+}
+
+.page-content .form-title {
+    color: rgb(206 0 0);
+}
+
+.page-content form p {
+    font-size: 16px;
+    color: rgb(206 0 0);
+}
+
+.page-content form label {
+    font-size: 16px;
+}
+
+.page-content form button[type="submit"] {
+    background-color: rgb(206 0 0);
+}
+
+.page-content form button[type="submit"]:hover {
+    opacity: 0.85;
+    background-color: rgb(170 0 0);
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+    .page-content .form-container {
+        border-color: rgba(255, 0, 0, 0.3);
+    }
+}

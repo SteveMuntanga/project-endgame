@@ -1,0 +1,34 @@
+# Environment / secrets
+*.env
+assets/php_includes/.env
+
+# Assets folder: ignore everything by default
+assets/*
+!assets/css/
+!assets/javascript/
+!assets/php_includes/
+!assets/images/
+
+# Images exceptions
+assets/images/*
+!assets/images/cover_photos/
+!assets/images/profile_pictures/
+!assets/images/delivery_receipts/
+!assets/images/marketplace/
+!assets/images/logo.png
+!assets/images/square_logo.png
+!assets/images/favicon.png
+
+# Cover photos exceptions
+assets/images/cover_photos/*
+!assets/images/cover_photos/default_cover_photo.jpg
+
+# Profile pictures exceptions
+assets/images/profile_pictures/*
+!assets/images/profile_pictures/default_profile_picture.jpg
+
+# Marketplace uploads
+assets/images/marketplace/**
+
+# Delivery receipt uploads
+assets/images/delivery_receipts/*

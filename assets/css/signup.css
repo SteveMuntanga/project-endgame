@@ -1,0 +1,43 @@
+.password {
+    position: relative;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.password input {
+    margin-bottom: 0 !important;
+}
+
+.password i {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #b0b3b8;
+}
+
+.forgot-password {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.forgot-password a,
+.signup a {
+    color: var(--light-blue);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover,
+.signup a:hover {
+    text-decoration: underline;
+}
+@media (min-width: 768px) {
+
+    .form-container {
+        margin: 40px auto;
+    }
+
+}
