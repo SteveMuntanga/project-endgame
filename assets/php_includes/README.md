@@ -58,15 +58,10 @@ log_errors = On
 ignore_repeated_errors = Off
 error_log = /var/log/nginx/error.log
 
-post_max_size = 100M
+post_max_size = 30M
 file_uploads = On
-upload_max_filesize = 10M
+upload_max_filesize = 25M
 max_file_uploads = 2
-post_max_size = 100M
-max_file_uploads = 20
-memory_limit = 256M
-max_execution_time = 120
-max_input_time = 120
 
 allow_url_fopen = Off
 allow_url_include = Off
@@ -238,7 +233,7 @@ listen [::]:80 default_server;
     }
 
     ##################################################
-    # 2. /assets/images/, /cover_images/, /profile_pictures/
+    # 2. /assets/images/
     ##################################################
     location ^~ /assets/images/ {
         autoindex off;
@@ -272,57 +267,6 @@ listen [::]:80 default_server;
     location ^~ /assets/php_includes/ {
         deny all;
         return 403;
-    }
-
-    ##################################################
-    # 5. /api/ - HLS Rewrite & MIME Handling
-    ##################################################
-
-    # Rewrite playlist.m3u8 to handler
-    location = /api/playlist.m3u8 {
-        rewrite ^/api/playlist\.m3u8$ /api/handler325.php last;
-    }
-
-    # Correct MIME type for .m3u8 files
-    location ~ \.m3u8$ {
-        add_header Content-Type application/vnd.apple.mpegurl;
-        add_header Cache-Control no-cache;
-    }
-
-    # Restrict .ts MIME block to only /api/ paths
-    location ~ ^/api/.*\.ts$ {
-        add_header Content-Type video/mp2t;
-        add_header Cache-Control "public, max-age=30";
-    }
-
-    ##################################################
-    # Protected files served internally only
-    # Critical Fix: Use ^~ to prevent regex override
-    ##################################################
-    location ^~ /protected/ {
-        internal;
-        alias /mnt/;
-    }
-
-    ##################################################
-    # phpMyAdmin configuration
-    ##################################################
-    location /phpmyadmin {
-        root /usr/share/;
-        index index.php index.html index.htm;
-
-        location ~ ^/phpmyadmin/(.+\.php)$ {
-            try_files $uri =404;
-            root /usr/share/;
-            fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
-            fastcgi_index index.php;
-            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-            include fastcgi_params;
-        }
-
-        location ~* ^/phpmyadmin/(.+\.(jpg|jpeg|gif|css|png|js|ico|html|xml|txt))$ {
-            root /usr/share/;
-        }
     }
 
 }
@@ -392,23 +336,10 @@ sudo find /var/www/html -type d -exec chmod g+s {} \;
 sudo chmod -R 775 /var/www/html/assets/images/profile_pictures \
  /var/www/html/assets/images/cover_photos
 
-sudo chown -R www-data:www-data /mnt/disk0/tunethis_media
-sudo chown -R www-data:www-data /mnt/disk1/tunethis_media
-sudo chown -R www-data:www-data /mnt/disk2/tunethis_media
-
 # Clone your GitHub repository (⚠️ Dont forget the dot at the end!):
 
 cd /var/www/html
 git clone git@github.com:SteveMuntanga/tunethispro.git .
-
-# Make sure upload folders are writable:
-
-# Create Symlinks for External Storage
-
-sudo mkdir -p /var/www/html/assets/images/cover_arts
-sudo ln -s /mnt/disk0/tunethis_media/cover_arts /var/www/html/assets/images/cover_arts/0
-sudo ln -s /mnt/disk1/tunethis_media/cover_arts /var/www/html/assets/images/cover_arts/1
-sudo ln -s /mnt/disk2/tunethis_media/cover_arts /var/www/html/assets/images/cover_arts/2
 
 # (Optional) Enable HTTPS with Let's Encrypt (If you have a domain name):
 

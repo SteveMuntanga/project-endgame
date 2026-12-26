@@ -1,13 +1,6 @@
 <?php
-// Import PHPMailer classes into the global namespace
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
-
-// Include PHPMailer source files
-require_once __DIR__ . '/PHPMailer/src/Exception.php';
-require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
-require_once __DIR__ . '/PHPMailer/src/SMTP.php';
 
 // Define the reusable mail function
 function email_sent($receiver_email, $receiver_name, $email_subject, $html_body, $brand_name) {
@@ -26,6 +19,7 @@ function email_sent($receiver_email, $receiver_name, $email_subject, $html_body,
         $mail->addAddress($receiver_email, $receiver_name);
 
         $mail->isHTML(true);
+        $mail->CharSet = PHPMailer::CHARSET_UTF8;
         $mail->Subject = $email_subject;
         $mail->Body    = $html_body;
 
@@ -34,6 +28,7 @@ function email_sent($receiver_email, $receiver_name, $email_subject, $html_body,
     } catch (Exception $e) {
         error_log($e->getMessage());
     }
+
     return false;
 }
 ?>

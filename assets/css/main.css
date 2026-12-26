@@ -135,7 +135,7 @@ nav .nav-right a:hover {
     margin: 0 auto;
 }
 
-form i[class="ri-eye-off-line"] {
+form i[class="ri-eye-off"] {
     display: none;
 }
 
@@ -326,6 +326,7 @@ form p[class="error"] {
 textarea {
     font-family: inherit;
 }
+
 .image-upload-section {
     background-color: var(--page-background);
     border: 1px dashed var(--border-color);
