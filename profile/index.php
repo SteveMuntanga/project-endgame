@@ -5,9 +5,8 @@
         exit('Sorry, something went wrong');
     }
 
-    $viewer_id = $user_id;
-
     if($logged_in) {
+        $viewer_id = $user_id;
         if(isset($_GET["user"])) {
             $profile_id = $_GET["user"];
             if(containsOnlyNumbers($profile_id)) {

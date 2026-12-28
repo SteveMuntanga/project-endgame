@@ -46,7 +46,7 @@ sudo chmod 700 /var/lib/php/sessions
 
 # Open ini file
 
-sudo nano /etc/php/8.3/fpm/php.ini
+sudo nano /etc/php/8.5/fpm/php.ini
 
 # Set these recommended values:
 
@@ -79,7 +79,7 @@ session.use_cookies = 1
   session.cookie_lifetime = 2592000
   session.cookie_domain = 192.168.1.118 ; # Change this to your domain or server IP
   session.cookie_httponly = 1
-- session.cookie_samesite = "Strict"
+- session.cookie_samesite = "Lax"
   session.gc_probability = 1
   session.gc_divisor = 1000
   session.gc_maxlifetime = 2592000
@@ -114,15 +114,12 @@ sudo mysql
 
 # Create a new database
 
-CREATE DATABASE tunetpro;
+CREATE DATABASE project_endgame;
 
 # Add user WebApp and user phpmyadmin and grant them necessary privileges only
 
-CREATE USER 'tunethisapp'@'localhost' IDENTIFIED BY 'x$2Lq@vB9#RmX1pZ8%!eW7g3F7x$2Lq';
-GRANT SELECT, INSERT, UPDATE, DELETE ON tunetpro.\* TO 'tunethisapp'@'localhost';
-
-CREATE USER 'TuneThisMyAdmin'@'localhost' IDENTIFIED WITH mysql_native_password BY 'F7x$2Lq@vB9#RmX1pZ!eW7g3';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX ON tunetpro.\* TO 'TuneThisMyAdmin'@'localhost';
+CREATE USER 'u43669_marketapp'@'localhost' IDENTIFIED BY 'x$2Lq@vB9#8%!eW7g3F7x$2LqRmX1pZ';
+GRANT SELECT, INSERT, UPDATE, DELETE ON project_endgame.\* TO 'u43669_marketapp'@'localhost';
 
 # Flush privileges
 
@@ -175,10 +172,11 @@ sudo nano /etc/nginx/sites-available/default
 server {
 listen 80 default_server;
 listen [::]:80 default_server;
+server_tokens off;
 
     server_name 192.168.43.45;
 
-    client_max_body_size 30M;
+    client_max_body_size 130M;
 
     root /var/www/html;
     index index.php;
