@@ -9,8 +9,8 @@
                     <span><?php echo $brand_name; ?></span>
                 </a>
                 <p class="brand-tagline">
-                    Honest sellers. Transparent prices. 
-                    Making online buying and selling safer and convenient.
+                    Trustworthy sellers. Customer protection. 
+                    Making online trading safer and convenient.
                 </p>
                 <div class="social-links">
                     <a href="" aria-label="whatsapp" class="social-link whatsapp">

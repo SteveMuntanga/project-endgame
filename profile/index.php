@@ -39,7 +39,7 @@
 
     $self_profile = ($viewer_id === $user_id);
 
-    $viewer_town_id = null;
+    $viewer_town_id = 0;
     $sql = "SELECT town_id FROM users WHERE user_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $viewer_id);
@@ -73,14 +73,10 @@
         $listings = $row["listings"];
         $completed_orders = $row["completed_orders"];
 
-        $viewer_has_town = ($viewer_town_id !== null);
-        $seller_has_town = ($town_id !== null);
-        $same_town = ($viewer_has_town && $seller_has_town && (int) $viewer_town_id === (int) $town_id);
+        $same_town = ((int) $viewer_town_id === (int) $town_id);
     }
 
-    $show_delete_button = $self_profile;
-    $show_cart_button = (!$self_profile && !$same_town);
-    $show_visit_store_note = (!$self_profile && $same_town);
+    $can_deliver = (!$self_profile && !$same_town);
     $order_direction = $self_profile ? 'ASC' : 'DESC';
 ?>
 <!DOCTYPE html>
@@ -158,7 +154,16 @@
                     <p class="product-name"><?php echo htmlspecialchars($product_name); ?></p>
                     <p class="specs"><?php echo nl2br(htmlspecialchars($specs)); ?></p>
                     <p class="">Condition: <?php echo htmlspecialchars($condition_name); ?></p>
-                    <p class="price">Price: K<?php echo calculate_total($price, $delivery_fee, $percentage_commision); echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : ''; ?></p>
+                    <p class="price">Price: K
+                        <?php 
+                        if($can_deliver) {
+                            echo calculate_total($price, $delivery_fee, $percentage_commision);
+                        } else {
+                            echo number_format($price);
+                        }
+                        echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : '';
+                        ?>
+                    </p>
                 </div>
                 <a href="../view?item=<?php echo $listing_id; ?>" class="link-to-product">
                     <img src="../assets/images/marketplace/<?php echo $profile_id; ?>/<?php echo $listing_id; ?>/<?php echo $image_name; ?>" alt="image">
@@ -171,11 +176,11 @@
                         </span>
                     </div>
                     <?php
-                    if($show_delete_button) { ?>
+                    if($self_profile) { ?>
                     <a class="delete" href="../delete_listing?item=<?php echo $listing_id; ?>">
                         <i class="ri-delete-bin-5-line"></i>
                     </a>
-                    <?php } elseif($show_cart_button) { ?>
+                    <?php } elseif($can_deliver) { ?>
                     <a href="../cart/add_item?item=<?php echo $listing_id; ?>" class="add-to-cart-button">
                         <i class="ri-shopping-cart-2-line"></i> Add to Cart
                     </a>

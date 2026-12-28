@@ -9,7 +9,7 @@
         if(isset($_GET["item"])) {
             $listing_id = $_GET["item"];
             if(containsOnlyLettersAndNumbers($listing_id)) {
-                $sql = "SELECT l.product_name, l.delivery_fee, l.price, l.min_price, l.specs, EXISTS(SELECT 1 FROM sponsored s WHERE s.listing_id = l.listing_id AND s.end_date > ?) AS sponsored, l.date_created, pc.condition_name, u.user_id AS seller_id, u.profile_id, u.profile_picture, u.username, u.verified_badge, EXISTS(SELECT 1 FROM likes lk WHERE lk.user_id = ? AND lk.listing_id = l.listing_id) AS liked, (SELECT COUNT(*) FROM likes lc WHERE lc.listing_id = l.listing_id) AS total_likes FROM listings l LEFT JOIN product_conditions pc ON pc.id = l.condition_id LEFT JOIN users u ON u.user_id = l.seller_id WHERE l.listing_id = ?";
+                $sql = "SELECT l.product_name, l.delivery_fee, l.price, l.min_price, l.specs, EXISTS(SELECT 1 FROM sponsored s WHERE s.listing_id = l.listing_id AND s.end_date > ?) AS sponsored, l.date_created, pc.condition_name, u.user_id AS seller_id, u.profile_id, u.town_id, u.profile_picture, u.username, u.verified_badge, EXISTS(SELECT 1 FROM likes lk WHERE lk.user_id = ? AND lk.listing_id = l.listing_id) AS liked, (SELECT COUNT(*) FROM likes lc WHERE lc.listing_id = l.listing_id) AS total_likes FROM listings l LEFT JOIN product_conditions pc ON pc.id = l.condition_id LEFT JOIN users u ON u.user_id = l.seller_id WHERE l.listing_id = ?";
                 $stmt = $conn->prepare($sql);
                 $stmt->bind_param("sis", $datetimenow, $user_id, $listing_id);
                 $stmt->execute();
@@ -31,6 +31,7 @@
                     // Seller information
                     $seller_id = $row["seller_id"];
                     $profile_id = $row["profile_id"];
+                    $seller_town_id = $row["town_id"];
                     $profile_picture = $row["profile_picture"];
                     $username = $row["username"];
                     $verified_badge = $row["verified_badge"];
@@ -39,8 +40,7 @@
                     $liked = (bool) $row["liked"];
                     $total_likes = $row["total_likes"];
 
-                    // Check whether listing belongs to logged-in user
-                    $my_listing = ($user_id === (int) $seller_id);
+                    $can_deliver = ((int) $my_town_id !== (int) $seller_town_id) && ((int) $seller_id !== (int) $user_id);
 
                 } else {
                     header('Location: ../');
@@ -58,8 +58,6 @@
         $conn->close();
         exit();
     }
-
-    $self_profile = ($seller_id === $user_id);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -100,7 +98,16 @@
                     <p class="product-name"><?php echo htmlspecialchars($product_name); ?></p>
                     <p class="specs"><?php echo nl2br(htmlspecialchars($specs)); ?></p>
                     <p class="">Condition: <?php echo htmlspecialchars($condition_name); ?></p>
-                    <p class="price">Price: K<?php echo calculate_total($price, $delivery_fee, $percentage_commision); echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : ''; ?></p>
+                    <p class="price">Price: K
+                        <?php 
+                        if($can_deliver) {
+                            echo calculate_total($price, $delivery_fee, $percentage_commision);
+                        } else {
+                            echo number_format($price);
+                        }
+                        echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : '';
+                        ?>
+                    </p>
                 </div>
                 <div class="listing-bottom-actions">
                     <div class="like" data-listing-id="<?php echo $listing_id; ?>">
@@ -115,7 +122,7 @@
                     <a href="../promote/?item=<?php echo $listing_id; ?>" class="add-to-cart-button">
                         <i class="ri-megaphone-line"></i> Promote
                     </a>
-                    <?php }} else { ?>
+                    <?php }} elseif($can_deliver) { ?>
                     <a href="../cart/add_item?item=<?php echo $listing_id; ?>" class="add-to-cart-button">
                         <i class="ri-shopping-cart-2-line"></i> Add to Cart
                     </a>

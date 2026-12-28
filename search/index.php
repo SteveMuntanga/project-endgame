@@ -105,11 +105,7 @@
                     $total_likes = (int) $listings_row["likes"];
                     $liked = (bool) $listings_row["liked"];
 
-                    $viewer_has_town = ($my_town_id !== null);
-                    $seller_has_town = ($seller_town_id !== null);
-                    $same_town = ($viewer_has_town && $seller_has_town && (int) $my_town_id === (int) $seller_town_id);
-                    $own_listing = ((int) $seller_id === (int) $user_id);
-                    $show_cart_button = (!$own_listing && !$same_town);
+                    $can_deliver = ((int) $my_town_id !== (int) $seller_town_id) && ((int) $seller_id !== (int) $user_id);
                     ?>
                 <div class="listing">
                     <div class="seller-info">
@@ -127,7 +123,16 @@
                         <p class="product-name"><?php echo htmlspecialchars($product_name); ?></p>
                         <p class="specs"><?php echo nl2br(htmlspecialchars($specs)); ?></p>
                         <p class="">Condition: <?php echo htmlspecialchars($condition_name); ?></p>
-                        <p class="price">Price: K<?php echo calculate_total($price, $delivery_fee, $percentage_commision); echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : ''; ?></p>
+                        <p class="price">Price: K
+                            <?php 
+                            if($can_deliver) {
+                                echo calculate_total($price, $delivery_fee, $percentage_commision);
+                            } else {
+                                echo number_format($price);
+                            }
+                            echo $price > $min_price ? ' <span class="negotiable">(Negotiable)</span>' : '';
+                            ?>
+                        </p>
                     </div>
                     <a href="../view?item=<?php echo $listing_id; ?>" class="link-to-product">
                         <img src="../assets/images/marketplace/<?php echo $profile_id; ?>/<?php echo $listing_id; ?>/<?php echo $image_name; ?>" alt="image">
@@ -139,7 +144,7 @@
                                 <?php echo reformat($total_likes); ?>
                             </span>
                         </div>
-                        <?php if($show_cart_button) { ?>
+                        <?php if($can_deliver) { ?>
                         <a href="../cart/add_item?item=<?php echo $listing_id; ?>" class="add-to-cart-button">
                             <i class="ri-shopping-cart-2-line"></i> Add to Cart
                         </a>
