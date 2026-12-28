@@ -111,7 +111,7 @@
                                                                                 Use this link to verify your email address:
                                                                             </p>
                                                                             <p>
-                                                                                <a href=\"" . $homepage . "signup/verify?token=" . $token . "\">Verify Email Address</a>
+                                                                                <a href=\"" . $homepage . "signup/verify?token=" . $token . "\" target=\"_blank\">Verify Email Address</a>
                                                                             </p>
                                                                             <p><small>This link will expire in 8 minutes.</small></p>
                                                                             <strong>" . $brand_name . " Team</strong>
