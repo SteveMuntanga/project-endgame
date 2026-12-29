@@ -40,7 +40,8 @@
                     $liked = (bool) $row["liked"];
                     $total_likes = $row["total_likes"];
 
-                    $can_deliver = ((int) $my_town_id !== (int) $seller_town_id) && ((int) $seller_id !== (int) $user_id);
+                    $my_listing = ((int) $seller_id !== (int) $user_id);
+                    $can_deliver = (!$my_listing && (int) $my_town_id !== (int) $seller_town_id);
 
                 } else {
                     header('Location: ../');

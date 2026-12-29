@@ -32,7 +32,7 @@ sudo systemctl reload nginx
 
 # install PHP
 
-sudo apt install -y php php-fpm php-mysql php-mbstring php-xml php-curl php-zip
+sudo apt install -y php php-fpm php-mysql php-mbstring php-xml php-curl php-zip php-gd
 
 # Check PHP version
 
@@ -153,33 +153,27 @@ sudo nano /etc/nginx/sites-available/default
 
 # Paste this configuration:
 
-#----------------------------------------------------------------------------------------------
-
-##
-
-# You should look at the following URL's in order to grasp a solid understanding
-
-# of Nginx configuration files in order to fully unleash the power of Nginx.
-
-# https://www.nginx.com/resources/wiki/start/
-
-# https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/
-
-# https://wiki.debian.org/Nginx/DirectoryStructure
-
-##
-
 server {
 listen 80 default_server;
 listen [::]:80 default_server;
-server_tokens off;
 
     server_name 192.168.43.45;
-
-    client_max_body_size 130M;
+    server_tokens off;
 
     root /var/www/html;
     index index.php;
+
+    ##################################################
+    # Request limits and timeouts
+    ##################################################
+
+    client_max_body_size 135M;
+    client_body_timeout 60s;
+    client_body_buffer_size 128k;
+
+    ##################################################
+    # Logs
+    ##################################################
 
     access_log /var/log/nginx/access.log;
     error_log /var/log/nginx/error.log;
@@ -187,6 +181,7 @@ server_tokens off;
     ##################################################
     # Default index handling
     ##################################################
+
     location / {
         try_files $uri $uri/ /index.php?$query_string;
     }
@@ -194,37 +189,36 @@ server_tokens off;
     ##################################################
     # PHP handling
     ##################################################
+
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        include fastcgi_params;
+        fastcgi_pass unix:/var/run/php/php8.5-fpm.sock;
 
-        # FastCGI buffering for performance
-        fastcgi_buffer_size 64k;
-        fastcgi_buffers 32 64k;
-        fastcgi_busy_buffers_size 128k;
-        fastcgi_max_temp_file_size 100M;
+        fastcgi_connect_timeout 10s;
+        fastcgi_send_timeout 60s;
+        fastcgi_read_timeout 60s;
     }
 
     ##################################################
-    # Block access to hidden files like .git, .env
+    # Block hidden files except .well-known
     ##################################################
+
     location ~ /\.(?!well-known).* {
         deny all;
     }
 
     ##################################################
-    # 1. /assets/css/ Security
+    # 1. /assets/css/
     ##################################################
+
     location ^~ /assets/css/ {
         autoindex off;
 
-        location ~ ^/assets/css/.*\.(css|ttf|woff|woff2)$ {
+        location ~ \.(css|ttf|woff|woff2)$ {
             allow all;
         }
 
-        location ~ ^/assets/css/ {
+        location /assets/css/ {
             deny all;
             return 403;
         }
@@ -233,14 +227,15 @@ server_tokens off;
     ##################################################
     # 2. /assets/images/
     ##################################################
+
     location ^~ /assets/images/ {
         autoindex off;
 
-        location ~ ^/assets/images/.*\.(jpg|jpeg|png)$ {
+        location ~ \.(jpg|jpeg|png)$ {
             allow all;
         }
 
-        location ~ ^/assets/images/ {
+        location /assets/images/ {
             deny all;
             return 403;
         }
@@ -249,62 +244,26 @@ server_tokens off;
     ##################################################
     # 3. /assets/javascript/
     ##################################################
+
     location /assets/javascript/ {
         autoindex off;
 
-        # Deny files with extensions other than .js or .php
-        location ~ ^/assets/javascript/.*\.(?!js$|php$)[a-z0-9]+$ {
+        location ~ \.(?!js$|php$)[a-z0-9]+$ {
             deny all;
             return 403;
         }
     }
 
     ##################################################
-    # 4. /assets/php_includes/ - BLOCK COMPLETELY
+    # 4. /assets/php_includes/
     ##################################################
+
     location ^~ /assets/php_includes/ {
         deny all;
         return 403;
     }
 
 }
-
-# Virtual Host configuration for example.com
-
-#
-
-# You can move that to a different file under sites-available/ and symlink that
-
-# to sites-enabled/ to enable it.
-
-#
-
-#server {
-
-# listen 80;
-
-# listen [::]:80;
-
-#
-
-# server_name example.com;
-
-#
-
-# root /var/www/example.com;
-
-# index index.html;
-
-#
-
-# location / {
-
-# try_files $uri $uri/ =404;
-
-# }
-
-#}
-#------------------------------------------------------------------------------------------------
 
 # Reload NGINX:
 
@@ -330,14 +289,6 @@ sudo chmod -R g+rw /var/www/html
 sudo find /var/www/html -type d -exec chmod 775 {} \;
 sudo find /var/www/html -type f -exec chmod 664 {} \;
 sudo find /var/www/html -type d -exec chmod g+s {} \;
-
-sudo chmod -R 775 /var/www/html/assets/images/profile_pictures \
- /var/www/html/assets/images/cover_photos
-
-# Clone your GitHub repository (⚠️ Dont forget the dot at the end!):
-
-cd /var/www/html
-git clone git@github.com:SteveMuntanga/tunethispro.git .
 
 # (Optional) Enable HTTPS with Let's Encrypt (If you have a domain name):
 
