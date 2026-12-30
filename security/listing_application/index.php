@@ -216,23 +216,20 @@
             <div class="form-title">Seller Registration</div>
             <div class="info-notice">
                 <p>
-                    To keep our marketplace safe and build customer trust, we ask sellers to share a link to a previous 
-                    Facebook listing and their Instagram account. We review Facebook listings for 
-                    suspicious pricing (abnormally low or excessively high), asking buyers to inbox for prices 
-                    instead of displaying them, locked profiles, and AI-generated or downloaded images. 
-                    Instagram is simply used to help verify account ownership.
+                    To keep the marketplace safe and build customer trust, 
+                    we ask sellers to share a link to a previous Facebook 
+                    listing and their Instagram account. We check listings for 
+                    suspicious pricing, hidden prices ("inbox for price"), 
+                    locked profiles and use of AI or downloaded images. Instagram helps 
+                    to prove authenticity, we only check it's existence.
                 </p>
                 <p>
                     Your mobile number will be used for communication, payments when you buy, and receiving funds when you sell.
                 </p>
                 <p>
-                    Finally, after submitting this form, if you haven't, please add a profile picture of your choice 
-                    (yourself, logo, shop, device, etc.). 
-                    Blank profiles may reduce customer confidence. 
-                    You can update your number and profile picture via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>.
-                </p>
-                <p>
-                    The application will be reviewed within 24 hours and a decision will be made.
+                    After submitting, add a profile picture (yourself, logo, shop, etc.) if you haven't already. 
+                    You can update it and your number via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>. 
+                    The application will be reviewed within 24 hours and a decision will be made
                 </p>
             </div>
             <form id="listing_form" method="POST">
