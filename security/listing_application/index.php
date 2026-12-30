@@ -215,8 +215,21 @@
         <div class="form-container">
             <div class="form-title">Apply For Listing Eligibility</div>
             <div class="info-notice">
-                <p>Our team will check all links to determine eligibility.</p>
-                <p>Don't worry if you're not a business but an individual. We check trustworthiness. Keep trying to add a new listing to see if application was approved.</p>
+                <p>
+                    To keep our marketplace safe and build customer trust, we ask sellers to share a link to a previous 
+                    Facebook listing and their Instagram account. We review Facebook listings for 
+                    suspicious pricing (abnormally low or excessively high), asking buyers to inbox for prices 
+                    instead of displaying them, locked profiles, and AI-generated or downloaded images. 
+                    Instagram is simply used to help verify account ownership.
+                </p>
+                <p>
+                    Your mobile number will be used for communication, payments when you buy, and receiving funds when you sell.
+                </p>
+                <p>
+                    Finally, if you haven't, please add a profile picture of your choice (yourself, logo, shop, device, etc.). 
+                    Blank profiles may reduce customer confidence. 
+                    You can update your number and profile picture via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>.
+                </p>
             </div>
             <form id="listing_form" method="POST">
                 <div class="form-group">
@@ -234,7 +247,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="airtel-money">Mobile Money Transactions:</label>
+                    <label for="airtel-money">Communication & Mobile Money:</label>
                     <div class="input-icon-wrapper">
                         <i class="ri-wallet-3-line"></i>
                         <input type="number" id="airtel-money" value="0<?php echo htmlspecialchars($phone); ?>" disabled>
