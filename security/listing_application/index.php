@@ -228,7 +228,9 @@
                 </p>
                 <p>
                     After submitting, add a profile picture (yourself, logo, shop, etc.) if you haven't already. 
-                    You can update it and your number via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>. 
+                    You can update it and your number via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>.
+                </p>
+                <p>
                     The application will be reviewed within 24 hours and a decision will be made
                 </p>
             </div>
