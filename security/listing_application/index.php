@@ -243,7 +243,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="ig-link">Link to Instagram Profile:</label>
+                    <label for="ig-link">Link to Your Instagram Profile:</label>
                     <div class="input-icon-wrapper">
                         <i class="ri-instagram-line"></i>
                         <input type="url" id="ig-link" name="ig_link" value="<?php echo htmlspecialchars($ig_link_raw); ?>" placeholder="https://instagram.com/username" required>
