@@ -455,7 +455,7 @@
                         <thead>
                             <tr>
                                 <th><i class="ri-phone-fill"></i> Phone</th>
-                                <th><i class="ri-mail-fill"></i> Name</th>
+                                <th><i class="ri-id-card-fill"></i> Name</th>
                                 <th><i class="ri-chat-2-fill"></i> Complaint</th>
                                 <th><i class="ri-drag-drop-fill"></i> Action</th>
                             </tr>
