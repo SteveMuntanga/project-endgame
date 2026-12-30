@@ -51,7 +51,7 @@ async function send_like(listing_id) {
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
-        const response = await fetch('http://192.168.43.122/projects/project-endgame/api/like.php', {
+        const response = await fetch('https://www.winamarket.com/api/like.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams({ listing_id }),
