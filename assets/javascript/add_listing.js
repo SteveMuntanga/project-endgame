@@ -1,4 +1,5 @@
 window.addEventListener("load", function() {
+    const page_loader     = document.getElementById('page-loader');
     const form            = document.getElementById('listing_form');
     const price           = document.getElementById('price');
     const min_price       = document.getElementById('min_price');
@@ -107,6 +108,7 @@ window.addEventListener("load", function() {
         fd.append('add_listing', '1');
 
         try {
+            page_loader.style.display = 'block';
             const res = await fetch(window.location.href, { method: 'POST', body: fd });
 
             // PHP redirects on success (or if the session expired)
@@ -128,6 +130,7 @@ window.addEventListener("load", function() {
                 form.querySelector('input[name="csrf_token"]').value = fresh.value;
             }
         } catch (err) {
+            page_loader.style.display = 'none';
             error_message.innerText = 'Upload failed. Check your connection and try again.';
         } finally {
             btn.disabled = false;
