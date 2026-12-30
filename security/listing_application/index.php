@@ -204,7 +204,7 @@
     <link rel="stylesheet" href="../../assets/css/listing_application.css">
     <script src="../../assets/javascript/page_loader.js"></script>
     <script src="../../assets/javascript/sidebar.js"></script>
-    <title><?php echo $brand_name; ?> | Listing Eligibility Application</title>
+    <title><?php echo $brand_name; ?> | Seller Registration</title>
 </head>
 <body>
     <div class="page-loader" id="page-loader"></div>
@@ -213,7 +213,7 @@
         <div class="page-content">
 
         <div class="form-container">
-            <div class="form-title">Apply For Listing Eligibility</div>
+            <div class="form-title">Seller Registration</div>
             <div class="info-notice">
                 <p>
                     To keep our marketplace safe and build customer trust, we ask sellers to share a link to a previous 
@@ -226,9 +226,13 @@
                     Your mobile number will be used for communication, payments when you buy, and receiving funds when you sell.
                 </p>
                 <p>
-                    Finally, if you haven't, please add a profile picture of your choice (yourself, logo, shop, device, etc.). 
+                    Finally, after submitting this form, if you haven't, please add a profile picture of your choice 
+                    (yourself, logo, shop, device, etc.). 
                     Blank profiles may reduce customer confidence. 
                     You can update your number and profile picture via <strong>Home &gt; Footer &gt; Settings &gt; Edit Profile</strong>.
+                </p>
+                <p>
+                    The application will be reviewed within 24 hours and a decision will be made.
                 </p>
             </div>
             <form id="listing_form" method="POST">
@@ -247,7 +251,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="airtel-money">Communication & Mobile Money:</label>
+                    <label for="airtel-money">Communication & Mobile Money Transactions:</label>
                     <div class="input-icon-wrapper">
                         <i class="ri-wallet-3-line"></i>
                         <input type="number" id="airtel-money" value="0<?php echo htmlspecialchars($phone); ?>" disabled>
