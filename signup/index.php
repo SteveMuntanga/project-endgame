@@ -5,6 +5,39 @@
     } else {
         exit('Sorry, something went wrong');
     }
+
+    function is_zambian_ip() {
+
+        $ipinfo_token = $_ENV["IPINFO_TOKEN"];
+
+        $ip = filter_var($_SERVER['REMOTE_ADDR'], FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+
+        if (!$ip) {
+            return false;
+        }
+
+        $url = "https://api.ipinfo.io/lite/$ip?token=" . urlencode($ipinfo_token);
+
+        $curl = curl_init($url);
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 2,
+            CURLOPT_TIMEOUT => 4,
+        ]);
+        $response = curl_exec($curl);
+        $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        if ($response === false || $status !== 200) {
+            error_log("IPinfo lookup failed with status $status");
+            return false;
+        }
+
+        $data = json_decode($response, true);
+        $country_code = $data['country_code'] ?? null;
+
+        return $country_code === 'ZM';
+    }
+
     header("Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate");
     if(isset($_SESSION["user_id"])) {
         header('Location: ../');
@@ -86,55 +119,59 @@
                                                                 if(strlen($password) < 8 || containsOnlyLetters($password) || containsOnlyNumbers($password) || containsSameCharacter($password)) {
                                                                     $message = "Please enter a strong password";
                                                                 } else {
-                                                                    $password = password_hash($password, PASSWORD_DEFAULT);
-                                                                    $token = time() . bin2hex(random_bytes(32));
-                                                                    $token = hash("sha256", $token);
-                                                                    try {
-                                                                        $conn->begin_transaction();
-                                                                        $sql = "INSERT INTO pending_users (token, first_name, last_name, username, phone, email, town_id, pwd) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-                                                                        $stmt = $conn->prepare($sql);
-                                                                        $stmt->bind_param("ssssssis", $token, $first_name, $last_name, $username, $phone, $email, $town_id, $password);
-                                                                        $stmt->execute();
-                                                                        $conn->commit();
-                                                                        $stmt->close();
+                                                                    if(is_zambian_ip()) {
+                                                                        $password = password_hash($password, PASSWORD_DEFAULT);
+                                                                        $token = time() . bin2hex(random_bytes(32));
+                                                                        $token = hash("sha256", $token);
+                                                                        try {
+                                                                            $conn->begin_transaction();
+                                                                            $sql = "INSERT INTO pending_users (token, first_name, last_name, username, phone, email, town_id, pwd) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                                                                            $stmt = $conn->prepare($sql);
+                                                                            $stmt->bind_param("ssssssis", $token, $first_name, $last_name, $username, $phone, $email, $town_id, $password);
+                                                                            $stmt->execute();
+                                                                            $conn->commit();
+                                                                            $stmt->close();
 
-                                                                        $_SESSION["csrf_token"] = NULL;
-                                                                        $email_subject = "Welcome to " . htmlspecialchars($brand_name);
+                                                                            $_SESSION["csrf_token"] = NULL;
+                                                                            $email_subject = "Welcome to " . htmlspecialchars($brand_name);
 
-                                                                        $html_body = "
-                                                                            Hi <strong>" . htmlspecialchars($username) . "</strong>,<br>
-                                                                            <p>
-                                                                                Thank you for signing up on " . $brand_name . " 
-                                                                                — we're grateful to have you on board.
-                                                                            </p>
-                                                                            <p>
-                                                                                Use this link to verify your email address:
-                                                                            </p>
-                                                                            <p>
-                                                                                <a href=\"" . $homepage . "signup/verify?token=" . $token . "\" target=\"_blank\">Verify Email Address</a>
-                                                                            </p>
-                                                                            <p><small>This link will expire in 8 minutes.</small></p>
-                                                                            <strong>" . $brand_name . " Team</strong>
-                                                                        ";
-
-                                                                        email_sent($email, $username, $email_subject, $html_body, $brand_name);
-                                                                        $page_message = "
+                                                                            $html_body = "
+                                                                                Hi <strong>" . htmlspecialchars($username) . "</strong>,<br>
                                                                                 <p>
-                                                                                    We've just sent a confirmation email. Please open it and open the link inside to complete the registration.
+                                                                                    Thank you for signing up on " . $brand_name . " 
+                                                                                    — we're grateful to have you on board.
                                                                                 </p>
                                                                                 <p>
-                                                                                    <i>
-                                                                                        (If you don't see it in your inbox shortly, be sure to check your spam or promotions folder)
-                                                                                    </i>
+                                                                                    Use this link to verify your email address:
                                                                                 </p>
+                                                                                <p>
+                                                                                    <a href=\"" . $homepage . "signup/verify?token=" . $token . "\" target=\"_blank\">Verify Email Address</a>
+                                                                                </p>
+                                                                                <p><small>This link will expire in 8 minutes.</small></p>
+                                                                                <strong>" . $brand_name . " Team</strong>
                                                                             ";
-                                                                        require_once '../assets/php_includes/info_page.php';
-                                                                        $conn->close();
-                                                                        exit();
-                                                                    } catch (Exception $e) {
-                                                                        $conn->rollback();
-                                                                        error_log($e->getMessage());
-                                                                        $message = "Sorry, something went wrong. Please try again";
+
+                                                                            email_sent($email, $username, $email_subject, $html_body, $brand_name);
+                                                                            $page_message = "
+                                                                                    <p>
+                                                                                        We've just sent a confirmation email. Please open it and open the link inside to complete the registration.
+                                                                                    </p>
+                                                                                    <p>
+                                                                                        <i>
+                                                                                            (If you don't see it in your inbox shortly, be sure to check your spam or promotions folder)
+                                                                                        </i>
+                                                                                    </p>
+                                                                                ";
+                                                                            require_once '../assets/php_includes/info_page.php';
+                                                                            $conn->close();
+                                                                            exit();
+                                                                        } catch (Exception $e) {
+                                                                            $conn->rollback();
+                                                                            error_log($e->getMessage());
+                                                                            $message = "Sorry, something went wrong. Please try again";
+                                                                        }
+                                                                    } else {
+                                                                        $message = "Account registration is currently restricted to users connecting from Zambia without a VPN.";
                                                                     }
                                                                 }
                                                             }
