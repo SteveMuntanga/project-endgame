@@ -111,8 +111,8 @@
                     <label>New password:</label>
                     <div class="password">
                         <input type="password" minlength="8" value="" required name="password" placeholder="Your password" id="password_1" class="password">
-                        <i class="ri-eye-off-line" id="hide_1"></i>
-                        <i class="ri-eye-line" id="show_1"></i>
+                        <i class="ri-eye-line" id="hide_1"></i>
+                        <i class="ri-eye-off-line" id="show_1"></i>
                     </div>
                     <input type="hidden" name="csrf_token" value="<?php echo $_SESSION["csrf_token"]; ?>">
                     <p class="error" id="error"><?php echo $message; ?></p>
