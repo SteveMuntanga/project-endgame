@@ -112,7 +112,7 @@
                     <li>
                         <a class="footer-link">
                             <i class="ri-mail-line"></i>
-                            <span>info@winatech.com</span>
+                            <span>support@winamarketplace.com</span>
                         </a>
                     </li>
                     <li>
