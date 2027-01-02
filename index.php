@@ -89,7 +89,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta http-equiv="cache-control" content="no-cache">
     <meta name="Keywords" content="List,Marketplace,Safe,Zambia">
-    <meta name="Description" content="Buy and Sell electronic products on Zambia's no. 1 trading platform">
+    <meta name="Description" content="Buy and Sell electronic products on the safest and most trusted platform in Zambia">
     <meta name="theme-color" content="#050505">
     <link rel="icon" href="assets/images/favicon.png">
     <link rel="stylesheet" href="assets/css/main.css">
