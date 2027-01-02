@@ -110,9 +110,9 @@
                 <h3 class="footer-heading">Contact</h3>
                 <ul class="footer-list">
                     <li>
-                        <a class="footer-link">
+                        <a href="mailto:support@winamarketplace.com" title="support@winamarketplace.com" class="footer-link">
                             <i class="ri-mail-line"></i>
-                            <span>support@winamarketplace.com</span>
+                            <span>Email Us</span>
                         </a>
                     </li>
                     <li>
