@@ -231,7 +231,7 @@
                     </div>
                     <div class="form-group long-field">
                         <label for="username">Username or Business name:</label>
-                        <input type="text" maxlength="150" id="username" value="<?php echo htmlspecialchars($username); ?>" name="username" placeholder="Name to display your on listings" required>
+                        <input type="text" maxlength="150" id="username" value="<?php echo htmlspecialchars($username); ?>" name="username" placeholder="Name to display on your listings" required>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
