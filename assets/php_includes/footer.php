@@ -138,7 +138,7 @@
                 <a href="<?php echo $homepage; ?>terms_and_conditions/">Terms of Service</a>
             </div>
             <p class="copyright">
-                &copy; <?php echo date("Y"); ?> <?php echo $brand_name; ?> Marketplace. All rights reserved.
+                &copy; <?php echo date("Y"); ?> <?php echo $brand_name; ?> - A product of Steve M General Dealers. All rights reserved.
             </p>
         </div>
     </div>
