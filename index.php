@@ -98,7 +98,7 @@
     <script src="assets/javascript/marketplace.js"></script>
     <script src="assets/javascript/page_loader.js"></script>
     <script src="assets/javascript/sidebar.js"></script>
-    <title><?php echo $brand_name; ?> | <?php if ($category_filter) echo htmlspecialchars($category_filter_name); ?></title>
+    <title><?php echo $brand_name; ?><?php if ($category_filter) echo ' | ' . htmlspecialchars($category_filter_name); ?></title>
 </head>
 <body>
     <div class="page-loader" id="page-loader"></div>
